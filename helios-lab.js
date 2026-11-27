@@ -876,6 +876,7 @@
   /* ---------------------------------------------------------- #hc= codec */
 
   var HASH_PREFIX = 'hc=';
+  var MAX_HASH_PAYLOAD_CHARS = 4096;
   var STATE_KEYS = Object.freeze(['lat', 'day', 'reg', 'mat', 'mu', 'teeth', 'mod']);
   var FORBIDDEN_KEYS = Object.freeze(['__proto__', 'constructor', 'prototype']);
 
@@ -967,6 +968,9 @@
         return null;
       }
       var payload = h.slice(HASH_PREFIX.length);
+      if (payload.length > MAX_HASH_PAYLOAD_CHARS) {
+        return null;
+      }
       var bytes = b64urlDecode(payload);
       var text = utf8Decode(bytes);
       var obj = JSON.parse(text);

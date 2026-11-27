@@ -299,6 +299,14 @@ test('decodeHashState fails closed on malformed inputs', () => {
   }
 });
 
+test('decodeHashState rejects oversized payloads before base64 and JSON amplification', () => {
+  const paddedValidJson = '{"lat":10' + ' '.repeat(5000) + '}';
+  const oversized = '#hc=' + L.b64urlEncode(paddedValidJson);
+  assert.ok(oversized.length > 4096);
+  assert.equal(L.decodeHashState(oversized), null);
+  assert.deepEqual(L.decodeHashState('#' + L.encodeHashState({ lat: 10 })), { lat: 10 });
+});
+
 test('decodeHashState rejects well-formed payloads with invalid state semantics', () => {
   const enc = (o) => '#hc=' + L.b64urlEncode(JSON.stringify(o));
   const badObjs = [

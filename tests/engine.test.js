@@ -409,6 +409,15 @@ test('makeCamera clamps pitch and zoom and projectPoint returns null behind pers
   assert.equal(behind, null);
 });
 
+test('makeCamera never leaks NaN pitch or zoom into projection math', () => {
+  const cam = E.makeCamera({ pitch: NaN, zoom: NaN });
+  assert.ok(Number.isFinite(cam.pitch));
+  assert.ok(Number.isFinite(cam.zoom));
+  const projected = E.projectPoint(cam.target, cam, { width: 800, height: 600 });
+  assert.ok(Number.isFinite(projected.x));
+  assert.ok(Number.isFinite(projected.y));
+});
+
 test('computeMeshBounds returns zero bounds on empty mesh', () => {
   const b = E.computeMeshBounds({ vertices: [], faces: [] });
   assert.deepEqual(b.min, [0, 0, 0]);

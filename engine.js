@@ -1356,8 +1356,8 @@
     }
     requireFinite('cam.yaw', cam.yaw);
     requireFinite('cam.distance', cam.distance);
-    cam.pitch = clamp(cam.pitch, -89, 89);
-    cam.zoom = clamp(cam.zoom, 0.2, 8);
+    cam.pitch = typeof cam.pitch === 'number' && isFinite(cam.pitch) ? clamp(cam.pitch, -89, 89) : ISO_CAMERA.pitch;
+    cam.zoom = typeof cam.zoom === 'number' && isFinite(cam.zoom) ? clamp(cam.zoom, 0.2, 8) : ISO_CAMERA.zoom;
     return cam;
   }
 
