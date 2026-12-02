@@ -403,8 +403,15 @@
   }
 
   function csvCell(value) {
-    var s = String(value);
-    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    var s = String(value === null || value === undefined ? '' : value);
+    var lead = (/^[\s\p{Cf}\p{Cc}]*/u.exec(s) || [''])[0];
+    var rest = s.slice(lead.length);
+    var plainNumber = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(rest);
+    var formulaLead = /^[=+\-@\uFF1D\uFF0B\uFF0D\uFF20\uFE62\uFE63\uFE66\u2212]/.test(rest);
+    if (lead.length > 0 || (formulaLead && !(rest.charAt(0) === '-' && plainNumber))) {
+      s = "'" + s;
+    }
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
 
   function bomToCsv() {

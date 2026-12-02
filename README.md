@@ -31,12 +31,16 @@ helios-cad-forge/
 │   ├── build-artifacts.js        # Deterministic generator for cad/, pcb/, and bom/
 │   ├── kicad.js                  # KiCad 8 S-expression schematic and PCB builder
 │   ├── footprints.json           # Pad and courtyard geometry extracted from official KiCad 8 footprints
+│   ├── KICAD-FOOTPRINTS-NOTICE.md # KiCad CC-BY-SA 4.0 attribution and library exception notice
+│   ├── CC-BY-SA-4.0.txt           # Complete Creative Commons license text for extracted footprint data
 │   ├── sexpr.js                  # S-expression tokenizer and tree parser for test verification
 │   └── verify-scad.mjs           # OpenSCAD WebAssembly volume and bounding-box parity verifier
 └── tests/
     ├── engine.test.js            # Unit tests for solar math, gear kinematics, manifold topology & KiCad files
     ├── helios-lab.test.js        # Lab tests: SHA-256 vectors, codec fuzzing, yield parity, exports & audits
-    └── dom-smoke.test.js         # DOM smoke tests for the interactive 3D workbench, lab UI & anti-slop hygiene
+    ├── dom-smoke.test.js         # DOM smoke tests for the interactive 3D workbench, lab UI & anti-slop hygiene
+    ├── batch6-hardening.test.mjs # Hidden CSV formula-prefix and digest-copy regression tests
+    └── static-integrity.test.mjs # Static accessibility, print, font-license & footprint-attribution checks
 ```
 
 ## Core Engineering Capabilities
@@ -70,7 +74,7 @@ helios-cad-forge/
 Requires Node.js 18+ (zero `npm` runtime dependencies):
 
 ```bash
-# Run the 445-test unit, lab, and DOM smoke suite
+# Run the 448-test unit, lab, hardening, static, and DOM smoke suite
 npm test
 
 # Deterministically regenerate all STL, OpenSCAD, KiCad 8, and BOM artifacts

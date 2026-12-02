@@ -38,4 +38,15 @@ test('static accessibility and print integrity', () => {
   assert.match(printCss, /max-height:\s*none !important/, 'print keeps scrollable content unclipped');
   assert.match(printCss, /overflow:\s*visible !important/, 'print makes clipped overflow visible');
 
+  const fontLicense = read('fonts/LICENSES.txt');
+  assert.match(fontLicense, /Copyright 2017 IBM Corp/);
+  assert.match(fontLicense, /Copyright 2019 IBM Corp/);
+  assert.match(fontLicense, /Copyright 2020 The Space Grotesk Project Authors/);
+  assert.match(fontLicense, /SIL OPEN FONT LICENSE Version 1\.1 - 26 February 2007/);
+
+  const kicadNotice = read('tools/KICAD-FOOTPRINTS-NOTICE.md');
+  assert.match(kicadNotice, /KiCad community/);
+  assert.match(kicadNotice, /Attribution-ShareAlike 4\.0 International/);
+  assert.match(kicadNotice, /KiCad Libraries Exception/);
+  assert.match(read('tools/CC-BY-SA-4.0.txt'), /Creative Commons Attribution-ShareAlike 4\.0 International Public License/);
 });

@@ -4,6 +4,9 @@
   "description": "Helios-6 parametric solar tracker: OpenSCAD source, STL meshes, KiCad telemetry node and an in-browser CAD workbench.",
   "license": "MIT",
   "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "test": "node --test tests/",
     "build": "node tools/build-artifacts.js"

@@ -397,6 +397,12 @@ test('mouserSearchUrl, lcscUrl, csvCell, and compareRefs handle formatting and e
   assert.equal(HW.lcscUrl(''), '');
   assert.equal(HW.csvCell('plain'), 'plain');
   assert.equal(HW.csvCell('a, "b"'), '"a, ""b"""');
+  assert.equal(HW.csvCell('=2+2'), "'=2+2");
+  assert.equal(HW.csvCell(' =2+2'), "' =2+2");
+  assert.equal(HW.csvCell('\u200b@SUM(1)'), "'\u200b@SUM(1)");
+  assert.equal(HW.csvCell('-42'), '-42');
+  assert.equal(HW.csvCell('  -42'), "'  -42");
+  assert.equal(HW.csvCell('\r=1'), '"\'\r=1"');
   assert.ok(HW.compareRefs('C2', 'C10') < 0);
   assert.ok(HW.compareRefs('R1', 'C10') > 0);
 });
