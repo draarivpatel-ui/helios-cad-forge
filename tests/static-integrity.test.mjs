@@ -48,5 +48,5 @@ test('static accessibility and print integrity', () => {
   assert.match(kicadNotice, /KiCad community/);
   assert.match(kicadNotice, /Attribution-ShareAlike 4\.0 International/);
   assert.match(kicadNotice, /KiCad Libraries Exception/);
-  assert.match(read('tools/CC-BY-SA-4.0.txt'), /Creative Commons Attribution-ShareAlike 4\.0 International Public License/);
+  assert.match(read('tools/CC-BY-SA-4.0.txt'), /Creative Commons Attribution-ShareAlike 4\.0 International Public\s+License/);
 });
