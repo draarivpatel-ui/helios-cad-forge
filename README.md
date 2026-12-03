@@ -1,6 +1,6 @@
 # Helios-6 Parametric Solar Tracker & KiCad Telemetry Node
 
-**Live CAD & EDA Workbench:** [https://aariv.me/helios-cad-forge/](https://aariv.me/helios-cad-forge/)
+**Live CAD & EDA Workbench:** [https://aariv.xyz/helios-cad-forge/](https://aariv.xyz/helios-cad-forge/)
 
 **Reference Design Note.** This repository provides a complete parametric CAD, KiCad schematic/PCB, BOM, and browser simulator reference design for a dual-axis solar tracker. Physical boards have not yet been fabricated or assembled.
 
