@@ -49,6 +49,7 @@ helios-cad-forge/
 
 ### 1. Spencer (1971) Solar Ephemeris & Meinel Clear-Sky Yield
 * Computes fractional year, solar declination ($\delta$), equation of time (EoT), solar hour angle ($\omega$), solar zenith/elevation, and clockwise azimuth from true north.
+* The above-fold **Run 30s Judge Demo** button applies the Tromso high-latitude scenario, rebuilds the real mesh and solar state through the normal workbench update path, and fills a live proof card with computed manifold, worm-lock, yield and BOM metrics.
 * Integrates daily clear-sky beam irradiance using the Meinel air-mass attenuation model ($I_b = I_0 \cdot 0.7^{AM^{0.678}}$) to compare dual-axis tracking against fixed latitude tilt and horizontal surfaces.
 * Renders an interactive polar stereographic sky dome with summer solstice (Day 172), equinox (Day 80), winter solstice (Day 355), and active day trajectories.
 
@@ -76,7 +77,7 @@ helios-cad-forge/
 Requires Node.js 18+ (zero `npm` runtime dependencies):
 
 ```bash
-# Run the 448-test unit, lab, hardening, static, and DOM smoke suite
+# Run the 450-test unit, lab, hardening, static, and DOM smoke suite
 npm test
 
 # Deterministically regenerate all STL, OpenSCAD, KiCad 8, and BOM artifacts

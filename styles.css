@@ -240,6 +240,65 @@ th,
   gap: 24px;
 }
 
+/* Above-fold problem framing and judge proof */
+.problem-hero {
+  background: var(--bg-panel);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+  box-shadow: var(--shadow-card);
+}
+
+.problem-copy h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.problem-statement {
+  margin: 0;
+  max-width: 92ch;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+.judge-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+#btn-judge-demo {
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.judge-proof {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg-vellum);
+  border: 1px solid var(--rule-hairline);
+  border-left: 4px solid var(--accent-green);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .problem-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Intro Banner / Specification Strip */
 .spec-banner {
   background: var(--bg-panel);

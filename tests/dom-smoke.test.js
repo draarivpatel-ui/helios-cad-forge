@@ -226,6 +226,14 @@ test('index.html includes one-click download buttons and links for .SCAD, .STL, 
   assert.ok(htmlSource.includes('id="btn-dl-bom"'));
 });
 
+test('above-fold problem framing and judge controls are present before the studio grid', () => {
+  const beforeStudio = htmlSource.slice(0, htmlSource.indexOf('<div class="studio-grid">'));
+  assert.match(beforeStudio, /class="problem-statement"/);
+  assert.match(beforeStudio, /<button type="button" id="btn-judge-demo" class="btn btn-primary">Run 30s Judge Demo<\/button>/);
+  assert.match(beforeStudio, /id="judge-proof"[^>]*aria-live="polite"/);
+  assert.match(beforeStudio, /aria-atomic="true"/);
+});
+
 test('index.html includes 3D CAD canvas, stereographic sun-path SVG, and 2-layer PCB SVG', () => {
   assert.ok(htmlSource.includes('id="cad-viewport"'));
   assert.ok(htmlSource.includes('id="sunpath-svg"'));
@@ -491,6 +499,23 @@ test('inspector search input filters BOM and pinout rows accurately', () => {
   elementsById['inspector-search'].dispatchEvent('input', {});
   assert.ok(elementsById['pinout-tbody'].innerHTML.includes('STEP_AZ'));
   assert.ok(!elementsById['pinout-tbody'].innerHTML.includes('USB_DP'));
+});
+
+test('judge demo rebuilds real geometry and computes live solar and hardware proof', () => {
+  const { doc, elementsById } = createWorkbenchDom();
+  const wb = App.initWorkbench(doc, E, HW);
+  const result = wb.runJudgeDemo();
+  assert.equal(result.verdict, 'PASS');
+  assert.equal(wb.state.latitude, 65);
+  assert.equal(wb.state.teeth, 28);
+  assert.equal(result.watertight, true);
+  assert.ok(result.triangles > 0);
+  assert.ok(result.trackerEnergy > result.fixedTiltEnergy);
+  assert.match(elementsById['judge-proof'].textContent, /^PASS: rebuilt V=\d+ E=\d+ F=\d+/);
+  assert.match(elementsById['judge-proof'].textContent, /28:1 worm/);
+  assert.match(elementsById['judge-proof'].textContent, /computes tracker \d+\.\d{2} kWh\/m2 vs fixed \d+\.\d{2} kWh\/m2/);
+  assert.match(elementsById['judge-proof'].textContent, /48 parts across 26 BOM lines/);
+  assert.match(elementsById['met-lock-status'].textContent, /Self-locking/);
 });
 
 test('inspector tab buttons switch visibility between BOM, Pinout, and OpenSCAD panels', () => {

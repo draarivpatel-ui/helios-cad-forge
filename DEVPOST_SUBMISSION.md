@@ -9,14 +9,13 @@ Helios-6 is a browser-native parametric CAD, solar kinematics and KiCad inspecti
 - Live Demo: [https://aariv.xyz/helios-cad-forge/](https://aariv.xyz/helios-cad-forge/)
 - Repository: [https://github.com/draarivpatel-ui/helios-cad-forge](https://github.com/draarivpatel-ui/helios-cad-forge)
 
-## 60-second judge demo script
+## 30-second judge demo script
 
-1. **0:00-0:08** Open the live workbench. Point to the header manifold badge and the top metrology strip for worm reduction, OpenSCAD volume match, tracker gain and telemetry BOM count.
-2. **0:08-0:18** Click the **High-Torque M2.0 z30** preset. The gear module, teeth count, metrology cells, viewport mesh and live OpenSCAD source update together.
-3. **0:18-0:28** Drag **Explode Factor**, select **02 Azimuth Worm Gear** in the assembly stack, then choose **Blueprint Wire** and **Top (+Z)** in the viewport toolbar. The HUD and canvas show the isolated mesh and camera state.
-4. **0:28-0:38** Click **Tromso High Lat**, then **Sweep Day**. The stereographic sky dome, declination badge, daylight readout, energy bars, air-mass value and tracker pose update from the solar ephemeris engine.
-5. **0:38-0:48** Type `INA219` in the inspector filter, then open the **RP2040 & Header Pinout** and **Live OpenSCAD Source** tabs. The PCB map, BOM, pinout and parametric source document the same reference design.
-6. **0:48-1:00** In **Solar Yield & Kinematics Lab**, click **Verify Digest**, **Tamper Demo** and **Run Self-Tests**. Finish by pointing to the JSON, CSV, Markdown, `#hc=` link, `.SCAD`, `.STL` and BOM export buttons.
+1. **0:00-0:05** Open the live workbench and read the one-sentence problem statement above the fold. It frames who is hurt by fragmented hardware claims and what the page computes.
+2. **0:05-0:10** Click **Run 30s Judge Demo**. The button applies the Tromso high-latitude scenario, rebuilds the real parametric meshes through the normal `updateAll()` path, recomputes worm self-locking, solar pose, clear-sky yield and hardware inventory, then refreshes the viewport and metrology strip.
+3. **0:10-0:18** Read the live proof card. It reports computed manifold counts, watertight verdict, gear ratio, lead-versus-friction margin, tracker and fixed-tilt energy, gain percentage, part count and BOM line count rather than a canned answer.
+4. **0:18-0:25** Point to the updated 3D viewport, sky dome, energy bars and live OpenSCAD source. They are downstream effects of the same state change, not separate mockups.
+5. **0:25-0:30** Open the **Solar Yield & Kinematics Lab** and click **Verify Digest** or **Run Self-Tests** if time permits. The digest-stamped exports and deterministic checks corroborate the same engines.
 
 ## Inspiration
 

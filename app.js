@@ -779,6 +779,66 @@
       }
     }
 
+    function runJudgeDemo() {
+      var preset = PRESETS['nordic-summer'];
+      Object.keys(preset).forEach(function (k) { state[k] = preset[k]; });
+      state.partFilter = 'all';
+      var presetBtns = doc.querySelectorAll('[data-preset]');
+      Array.prototype.forEach.call(presetBtns, function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-preset') === 'nordic-summer');
+      });
+      syncSlidersFromState();
+      updateAll();
+
+      var params = getParams();
+      var train = E.computeGearTrainMetrics(params);
+      var mf = state.cachedManifold;
+      var sun = E.computeSolarPosition({
+        latitude: state.latitude,
+        dayOfYear: state.dayOfYear,
+        solarHour: state.solarHour
+      });
+      var pose = E.computeGimbalPose(sun, params);
+      var gain = E.computeOptimalTiltGain({
+        latitude: state.latitude,
+        dayOfYear: state.dayOfYear,
+        stepMinutes: 10
+      });
+      var parts = HW.totalPartsOnBoard();
+      var bomLines = HW.groupBom().length;
+      var gainPct = gain.fixedTiltEnergy > 0 ? ((gain.gainVsFixedTilt - 1) * 100) : 0;
+      var verdict = mf.allWatertight && train.selfLocking && gain.gainVsFixedTilt > 1 ? 'PASS' : 'REVIEW';
+      var margin = (train.lockMarginDeg >= 0 ? '+' : '') + train.lockMarginDeg.toFixed(2);
+      var gainText = (gainPct >= 0 ? '+' : '') + gainPct.toFixed(1);
+      var latText = Math.abs(state.latitude).toFixed(1) + ' deg ' + (state.latitude >= 0 ? 'N' : 'S');
+      var proof = verdict + ': rebuilt V=' + mf.totalV + ' E=' + mf.totalE + ' F=' + mf.totalF +
+        ' with ' + (mf.allWatertight ? '6/6 watertight bodies' : 'a manifold failure') + '; z' + state.teeth +
+        ' module ' + state.module.toFixed(2) + ' gives a ' + train.ratio + ':1 worm with lead ' +
+        train.worm.leadAngleDeg.toFixed(2) + ' deg vs friction ' + train.frictionAngleDeg.toFixed(2) +
+        ' deg and lock margin ' + margin + ' deg; ' + latText + ' day ' + state.dayOfYear + ' at ' +
+        state.solarHour.toFixed(2) + ' h points Az ' + pose.azimuthDeg.toFixed(1) + ' deg, El ' +
+        pose.elevationDeg.toFixed(1) + ' deg and computes tracker ' + gain.trackerEnergy.toFixed(2) +
+        ' kWh/m2 vs fixed ' + gain.fixedTiltEnergy.toFixed(2) + ' kWh/m2 (' + gainText +
+        '%); hardware inventory computes ' + parts + ' parts across ' + bomLines + ' BOM lines.';
+      setText('judge-proof', proof);
+      return {
+        verdict: verdict,
+        vertices: mf.totalV,
+        edges: mf.totalE,
+        triangles: mf.totalF,
+        watertight: mf.allWatertight,
+        ratio: train.ratio,
+        lockMarginDeg: train.lockMarginDeg,
+        azimuthDeg: pose.azimuthDeg,
+        elevationDeg: pose.elevationDeg,
+        trackerEnergy: gain.trackerEnergy,
+        fixedTiltEnergy: gain.fixedTiltEnergy,
+        gainPercent: gainPct,
+        parts: parts,
+        bomLines: bomLines
+      };
+    }
+
     function syncSlidersFromState() {
       var map = {
         'slider-explode': state.explode,
@@ -838,6 +898,11 @@
           updateAll();
         });
       });
+
+      var judgeBtn = doc.getElementById('btn-judge-demo');
+      if (judgeBtn) {
+        judgeBtn.addEventListener('click', runJudgeDemo);
+      }
 
       var resetBtn = doc.getElementById('btn-reset-params');
       if (resetBtn) {
@@ -1182,6 +1247,7 @@
       state: state,
       updateAll: updateAll,
       syncSlidersFromState: syncSlidersFromState,
+      runJudgeDemo: runJudgeDemo,
       renderBomAndPinoutTables: renderBomAndPinoutTables,
       dayOfYearToLabel: dayOfYearToLabel,
       solarHourToClockLabel: solarHourToClockLabel
