@@ -2,6 +2,8 @@
 
 **Live CAD & EDA Workbench:** [https://aariv.xyz/helios-cad-forge/](https://aariv.xyz/helios-cad-forge/)
 
+**Devpost submission:** [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 **Reference Design Note.** This repository provides a complete parametric CAD, KiCad schematic/PCB, BOM, and browser simulator reference design for a dual-axis solar tracker. Physical boards have not yet been fabricated or assembled.
 
 Helios-6 is a parametric dual-axis solar tracker gimbal, OpenSCAD + watertight STL mesh generator, Spencer (1971) solar ephemeris calculator, and KiCad 8 RP2040 + INA219 telemetry node. The project pairs committed mechanical and electrical hardware artifacts (`cad/`, `pcb/`, `bom/`) with a zero-dependency in-browser CAD and EDA studio (`index.html`, `styles.css`, `engine.js`, `hardware.js`, `helios-lab.js`, `app.js`).
